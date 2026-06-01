@@ -1,0 +1,47 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://192.168.1.10:5432/projectdb}
+    username: ${DB_USERNAME:karazepta}
+    password: ${DB_PASSWORD:passSQL}
+  data:
+    redis:
+      host: ${REDIS_HOST:192.168.1.15}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:RedisGhost@2026}
+  application:
+    name: ghost-chat
+  jpa:
+    open-in-view: false
+  rabbitmq:
+    host: ${RABBITMQ_HOST:192.168.1.11}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:ghostchat}
+    password: ${RABBITMQ_PASSWORD:StrongPassword123!}
+ldap:
+  url: ${LDAP_URL:ldaps://192.168.1.14:636}
+  base: ${LDAP_BASE:OU=Users,OU=GhostChat,DC=corp,DC=local}
+  domain: ${LDAP_DOMAIN:corp.local}
+  bind-dn: ${LDAP_BIND_DN:CN=svc-ghostchat,OU=Users,OU=GhostChat,DC=corp,DC=local}
+  bind-pass: ${LDAP_BIND_PASS:SvcGhost@2026}
+security:
+  jwt:
+    secret: ${JWT_SECRET:change-me-change-me-change-me-change-me}
+    ttl: ${JWT_TTL:PT24H}
+websocket:
+  broker:
+    host: ${RABBITMQ_STOMP_HOST:${RABBITMQ_HOST:192.168.1.11}}
+    port: ${RABBITMQ_STOMP_PORT:61613}
+    client-login: ${RABBITMQ_STOMP_LOGIN:${RABBITMQ_USERNAME:ghostchat}}
+    client-passcode: ${RABBITMQ_STOMP_PASSCODE:${RABBITMQ_PASSWORD:StrongPassword123!}}
+    system-login: ${RABBITMQ_STOMP_LOGIN:${RABBITMQ_USERNAME:ghostchat}}
+    system-passcode: ${RABBITMQ_STOMP_PASSCODE:${RABBITMQ_PASSWORD:StrongPassword123!}}
+storage:
+  minio:
+    endpoint: ${MINIO_ENDPOINT:http://192.168.1.12:9000}
+    access-key: ${MINIO_ACCESS_KEY:minioadmin}
+    secret-key: ${MINIO_SECRET_KEY:minioadmin}
+    bucket: ${MINIO_BUCKET:ghostchat}
+    presigned-ttl: ${MINIO_PRESIGNED_TTL:PT15M}
+server:
+  address: 0.0.0.0
+  port: 8081

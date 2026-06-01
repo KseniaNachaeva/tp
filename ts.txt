@@ -1,0 +1,10 @@
+sudo keytool -importcert \
+  -alias ghostchat-ca \
+  -file /home/deart/vuz/lan-manager/ca.crt \
+  -keystore ~/.jdks/openjdk-25/lib/security/cacerts \
+  -storepass changeit \
+  -noprompt
+
+keytool -list \
+  -keystore ~/.jdks/openjdk-25/lib/security/cacerts \
+  -storepass changeit | grep ghostchat  

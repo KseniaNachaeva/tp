@@ -1,0 +1,41 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:ghostchat;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: none
+  data:
+    redis:
+      host: localhost
+      port: 6379
+security:
+  jwt:
+    secret: test-secret-key-test-secret-key-123456
+    ttl: PT1H
+websocket:
+  broker:
+    host: localhost
+    port: 61613
+    client-login: guest
+    client-passcode: guest
+    system-login: guest
+    system-passcode: guest
+storage:
+  minio:
+    endpoint: http://localhost:9000
+    access-key: minioadmin
+    secret-key: minioadmin
+    bucket: ghost-chat-test
+    presigned-ttl: PT15M
+ldap:
+  url: ldaps://localhost:636
+  base: OU=Users,DC=test,DC=local
+  domain: test.local
+  bind-dn: CN=test,DC=test,DC=local
+  bind-pass: secret
